@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 30% 99%;
+    --foreground: 228 45% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 228 45% 12%;
+    --primary: 228 56% 16%;
+    --primary-foreground: 240 40% 98%;
+    --secondary: 240 25% 94%;
+    --secondary-foreground: 228 45% 16%;
+    --muted: 240 22% 94%;
+    --muted-foreground: 228 15% 42%;
+    --accent: 258 82% 62%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 152 62% 36%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 228 56% 16%;
+    --border: 232 20% 88%;
+    --input: 232 20% 86%;
+    --ring: 258 82% 62%;
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 231 42% 6%;
+    --foreground: 227 40% 93%;
+    --card: 229 34% 10%;
+    --card-foreground: 227 40% 93%;
+    --primary: 226 60% 24%;
+    --primary-foreground: 227 40% 96%;
+    --secondary: 228 28% 15%;
+    --secondary-foreground: 227 40% 93%;
+    --muted: 228 26% 14%;
+    --muted-foreground: 226 15% 62%;
+    --accent: 258 90% 66%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 152 60% 42%;
+    --success-foreground: 0 0% 100%;
+    --warning: 40 92% 56%;
+    --warning-foreground: 231 42% 8%;
+    --border: 228 24% 17%;
+    --input: 228 24% 19%;
+    --ring: 258 90% 66%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  html { scroll-behavior: smooth; }
+  body { @apply bg-background text-foreground antialiased; font-feature-settings: "cv11", "ss01"; }
+  ::selection { @apply bg-accent/30; }
+}
+
+@layer utilities {
+  /* Liquid glass surface */
+  .glass {
+    @apply border border-white/10 bg-white/5 backdrop-blur-xl;
+    box-shadow: inset 0 1px 0 0 rgb(255 255 255 / 0.06), 0 8px 32px -16px hsl(231 42% 4% / 0.5);
+  }
+  .light .glass, :root:not(.dark) .glass {
+    @apply border-black/5 bg-white/60;
+    box-shadow: inset 0 1px 0 0 rgb(255 255 255 / 0.8), 0 8px 30px -18px hsl(228 45% 20% / 0.25);
+  }
+
+  /* Gradient text */
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(120deg, hsl(258 90% 66%) 0%, hsl(216 90% 64%) 50%, hsl(258 90% 70%) 100%);
+  }
+
+  /* Mesh gradient backdrop for hero */
+  .mesh-hero {
+    background:
+      radial-gradient(52rem 30rem at 12% -8%, hsl(258 90% 60% / 0.16), transparent 60%),
+      radial-gradient(44rem 28rem at 92% 6%, hsl(216 92% 58% / 0.14), transparent 60%),
+      radial-gradient(40rem 26rem at 50% 108%, hsl(190 90% 55% / 0.10), transparent 60%);
+  }
+
+  /* Fine grid pattern */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, hsl(228 20% 60% / 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(228 20% 60% / 0.07) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+
+  .shimmer {
+    background: linear-gradient(90deg, transparent, hsl(var(--accent) / 0.12), transparent);
+    background-size: 200% 100%;
+    animation: shimmer 2.2s linear infinite;
+  }
+
+  .card-hover {
+    transition: transform .35s cubic-bezier(.21,1.02,.73,1), box-shadow .35s, border-color .35s;
+  }
+  .card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 24px 48px -24px hsl(258 90% 40% / 0.35);
+    border-color: hsl(var(--accent) / 0.4);
+  }
+
+  /* Thin scrollbars */
+  .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+  .scrollbar-thin::-webkit-scrollbar-thumb { @apply rounded-full bg-muted-foreground/25; }
+  .scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+}
+
+/* Exam focus-mode: reduce all animations */
+.focus-mode * { animation-duration: 0.001s !important; transition-duration: 0.05s !important; }
